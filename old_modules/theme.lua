@@ -1,3 +1,4 @@
+-- Caution: Vibecoded
 local M = {}
 
 local function trim(s)

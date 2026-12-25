@@ -1,8 +1,16 @@
 hl.on("hyprland.start", function()
-    hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("[workspace 10 silent] ghostty -e quickshell")
-    hl.exec_cmd("[workspace 1 silent] zed")
+    hl.exec_cmd("systemctl --user start app-org.kde.xwaylandvideobridge@autostart.service")
+    -- hl.exec_cmd("awww-daemon")
+    -- hl.exec_cmd("[workspace 10 silent] ghostty -e quickshell")
+    -- hl.exec_cmd("quickshell")
+    -- hl.exec_cmd("[workspace 1 silent] zed")
     hl.exec_cmd("[workspace 2 silent] firefox")
+    -- hl.exec_cmd("[workspace 7 silent] /opt/Mullvad\\ VPN/mullvad-vpn")
+    -- hl.exec_cmd("[workspace 5 silent] flatpak run com.spotify.Client")
+    -- hl.exec_cmd("[workspace 3 silent] flatpak run com.discordapp.Discord")
+    -- hl.exec_cmd("[workspace 10 silent] steam")
+    hl.exec_cmd("[workspace 10 silent] flatpak run org.prismlauncher.PrismLauncher")
+    hl.exec_cmd("xrandr --output DP-1 --primary") -- This makes my gaming monitor be primary for xwayland. Without this my games would try to render at 4k on a full hd monitor.
 end)
 
 hl.config({
@@ -24,17 +32,23 @@ hl.config({
     },
     decoration = {
         active_opacity = 0.9,
-        inactive_opacity = 0.8,
+        inactive_opacity = 0.95,
         shadow = {
             enabled = true,
             range = 4,
             render_power = 3,
             color = "rgba(00000070)",
         },
+        wobble = {
+            enabled = true,
+        },
+        motion_blur = {
+            enabled = true,
+        },
         blur = {
             enabled = true,
             size = 10,
-            passes = 4,
+            passes = 1,
             new_optimizations = true,
             ignore_opacity = true,
         },
@@ -84,10 +98,38 @@ hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "defaul
 hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "default" })
 hl.animation({ leaf = "border", enabled = true, speed = 3, bezier = "default" })
 
-require("modules.colors")
-require("modules.outputs")
-require("modules.layout")
-require("modules.env")
-require("modules.binds")
-require("modules.windowrules")
-require("modules.hyprglass")
+-- Add windowrules for inital focus here since dms does not support no_initial_focus and changes those to no_focus which is not the same thing
+hl.window_rule({ match = { class = "^(discord)$" }, no_initial_focus = true })
+hl.window_rule({ match = { class = "^(steam)$" }, no_initial_focus = true })
+hl.window_rule({ match = { class = "^(org.prismlauncher.Prismlauncher)$" }, no_initial_focus = true })
+hl.window_rule({ match = { class = "^(spotify)$" }, no_initial_focus = true })
+hl.window_rule({ match = { class = "^(steam)$", title = "^(notificationtoasts)" }, no_initial_focus = true, pin = true })
+hl.window_rule({
+    name = "xwayland-video-bridge-fixes",
+    match = {
+        class = "xwaylandvideobridge"
+    },
+
+    no_initial_focus = true,
+    no_focus = true,
+    no_anim = true,
+    no_blur = true,
+    max_size = {1,1},
+    opacity = 0.0
+})
+
+
+hl.window_rule({
+    name = "fortnite-confine-pointer",
+    match = { class = [[^(steam_proton|fortniteclient-win64-shipping\.exe)$]], initial_title = [[^Fortnite\s*$]] },
+    confine_pointer = true,
+})
+
+require("dms.colors")
+require("dms.layout")
+require("dms.outputs")
+require("dms-theme-sync")
+require("dms.binds-user")
+require("dms.windowrules")
+require("dms.cursor")
+require("dms.binds")

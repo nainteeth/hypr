@@ -1,12 +1,16 @@
 -- === Application Launchers ===
 hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("ghostty"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"))
-hl.bind("SUPER + E", hl.dsp.exec_cmd("nautilus -w"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd("thunar"))
 
 -- App launcher / run dialog
 -- Requires a launcher such as rofi, wofi, or fuzzel to be installed.
+-- this is just a backup bind
 hl.bind("SUPER + SHIFT + space", hl.dsp.exec_cmd("rofi -show drun"))
-hl.bind("SUPER + space", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
+-- This is my own launcher
+-- hl.bind("SUPER + space", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
+-- This is dms launcher
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("dms ipc call spotlight toggle"))
 
 -- Clipboard history
 -- Requires cliphist + rofi/wofi + wl-clipboard.
@@ -20,8 +24,11 @@ hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("plasma-systemmonitor --page-name
 hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("ghostty -e nvim"))
 
 -- Overview (native Hyprland, only works if the hyprexpo plugin is loaded)
-hl.bind("SUPER + TAB", hl.dsp.exec_cmd("hyprctl dispatch hyprexpo:expose"))
-hl.bind("SUPER + O", hl.dsp.exec_cmd("hyprctl dispatch hyprexpo:expose"))
+-- hl.bind("SUPER + TAB", hl.dsp.exec_cmd("hyprctl dispatch hyprexpo:expose"))
+-- hl.bind("SUPER + O", hl.dsp.exec_cmd("hyprctl dispatch hyprexpo:expose"))
+-- dms overview
+hl.bind("SUPER + TAB", hl.dsp.exec_cmd("dms ipc call hypr toggleOverview"))
+hl.bind("SUPER + O", hl.dsp.exec_cmd("dms ipc call hypr toggleOverview"))
 
 -- Power menu (replaces dms powermenu)
 -- Requires wlogout to be installed.
@@ -60,7 +67,6 @@ hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind("SUPER + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind("SUPER + W", hl.dsp.group.toggle())
 
 -- === Focus Navigation ===
 hl.bind("SUPER + left", hl.dsp.focus({ direction = "l" }))
@@ -161,11 +167,18 @@ hl.bind("SUPER + SHIFT + equal", hl.dsp.window.resize({ x = 0, y = 100, relative
 
 -- === Screenshots ===
 -- Replaced with grim + slurp + wl-clipboard (standard Wayland screenshot stack).
-hl.bind("Print", hl.dsp.exec_cmd([[bash -c "grim -g \"$(slurp)\" - | wl-copy"]]))
-hl.bind("CTRL + Print", hl.dsp.exec_cmd([[bash -c "grim - | wl-copy"]]))
-hl.bind("ALT + Print", hl.dsp.exec_cmd(
-    [[bash -c "grim -g \"$(hyprctl activewindow -j | jq -r '\"\\(.at[0]),\\(.at[1]) \\(.size[0])x\\(.size[1])\"')\" - | wl-copy"]]))
+-- hl.bind("Print", hl.dsp.exec_cmd([[bash -c "grim -g \"$(slurp)\" - | wl-copy"]]))
+-- hl.bind("CTRL + Print", hl.dsp.exec_cmd([[bash -c "grim - | wl-copy"]]))
+-- hl.bind("ALT + Print", hl.dsp.exec_cmd(
+-- [[bash -c "grim -g \"$(hyprctl activewindow -j | jq -r '\"\\(.at[0]),\\(.at[1]) \\(.size[0])x\\(.size[1])\"')\" - | wl-copy"]]))
+-- dms quickcapture plugin Screenshots
+hl.bind("Print", hl.dsp.exec_cmd("dms ipc call quickCapture screenshot region edit"))
+hl.bind("CTRL + Print", hl.dsp.exec_cmd("dms ipc call quickCapture screenshot full edit"))
 
 -- === System Controls ===
 hl.bind("SUPER + SHIFT + P", hl.dsp.dpms({ action = "toggle" }))
 hl.bind("SUPER + SHIFT + CTRL + Q", hl.dsp.exec_cmd("hyprshutdown"))
+
+-- dms stuff
+-- this needs a plugin: github.com/motor-dev/wallpaperCarousel
+hl.bind("SUPER + W", hl.dsp.exec_cmd("dms ipc wallpaperCarousel toggle"))
